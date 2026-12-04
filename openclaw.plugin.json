@@ -41,6 +41,7 @@
     "appGuidedSecret": true,
     "choiceLabel": "Cysuo API key",
     "choiceHint": "API key from the Cysuo console",
+    "icon": "https://clawhub.ai/api/v1/skill-icons/77c99db8083e49c59dde0352f0752b4a5c795129ba0f982b2ec1f77aa96ad032",
     "groupId": "cysuo",
     "groupLabel": "Cysuo",
     "groupHint": "Baidu AI Cloud multi-model platform",

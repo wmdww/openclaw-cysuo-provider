@@ -1,6 +1,6 @@
 {
   "name": "@wmdww/openclaw-cysuo-provider",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cysuo (词元所) model provider plugin for OpenClaw.",
   "type": "module",
   "license": "UNLICENSED",
@@ -19,7 +19,7 @@
     "node": ">=24.16.0 <25 || >=26.1.0"
   },
   "peerDependencies": {
-    "openclaw": ">=2026.11.5"
+    "openclaw": ">=2026.11.12"
   },
   "peerDependenciesMeta": {
     "openclaw": {
@@ -40,12 +40,14 @@
     "prepack": "npm run build"
   },
   "openclaw": {
-    "extensions": ["./dist/index.js"],
+    "extensions": [
+      "./dist/index.js"
+    ],
     "compat": {
-      "pluginApi": ">=2026.11.5"
+      "pluginApi": ">=2026.11.12"
     },
     "build": {
-      "openclawVersion": "2026.11.5"
+      "openclawVersion": "2026.11.12"
     }
   }
 }

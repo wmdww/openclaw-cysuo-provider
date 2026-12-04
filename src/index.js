@@ -7,6 +7,7 @@ import {
   getStaticCysuoModelCatalog,
   projectCysuoModels,
 } from "./provider-models.js";
+import { withCysuoPresentation } from "./presentation.js";
 
 // These runtime SDK entrypoints are exported by OpenClaw 2026.11.5.
 // Their declaration files are not shipped; integration tests exercise the
@@ -21,6 +22,8 @@ const { applyConfig } = createProviderConnectionPresetAppliers({
   }),
 });
 
+const applyCysuoConfig = (config) => withCysuoPresentation(applyConfig(config));
+
 export default defineSingleProviderPluginEntry({
   id: "cysuo",
   name: "Cysuo",
@@ -31,7 +34,7 @@ export default defineSingleProviderPluginEntry({
     docsPath: "https://cysuo.com/docs/introduction",
     manifestAuth: {
       defaultModel: CYSUO_DEFAULT_MODEL_REF,
-      applyConfig,
+      applyConfig: applyCysuoConfig,
     },
     catalog: {
       allowExplicitBaseUrl: true,

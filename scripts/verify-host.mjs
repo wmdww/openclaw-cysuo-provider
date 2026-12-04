@@ -133,6 +133,8 @@ try {
     auth: { mode: "token", token: env.OPENCLAW_GATEWAY_TOKEN } };
   config.models = { providers: { cysuo: {
     baseUrl, apiKey: key, api: "openai-completions", models: [],
+    name: "Cysuo",
+    icon: { source: "file", path: path.join(inspection.plugin.rootDir, "assets", "icon.png") },
   } } };
   config.agents = { defaults: {
     workspace, model: { primary: `cysuo/${modelId}` }, thinkingDefault: "off",
@@ -168,6 +170,19 @@ try {
     `Unexpected listing: ${JSON.stringify(listing)}; requests: ${requests.map(r => r.kind)}\n` +
     `Plugin: ${plugins.slice(0, 2500)}\nStatus: ${authStatus.slice(0, 5000)}`);
   assert.ok(requests.some(r => r.kind === "models"));
+  const presentation = JSON.parse(await run(["gateway", "call", "models.list",
+    "--params", JSON.stringify({ provider: "cysuo", view: "all", includeDetails: true }),
+    "--json"]));
+  const wire = JSON.stringify(presentation);
+  const iconRoute = wire.match(/\/__openclaw__\/provider-icon\/cysuo\?v=[a-f0-9]+/)?.[0];
+  assert.ok(iconRoute, "provider presentation must supply a model-picker icon route");
+  const iconResponse = await fetch(`http://127.0.0.1:${port}${iconRoute}`, {
+    headers: { Authorization: `Bearer ${env.OPENCLAW_GATEWAY_TOKEN}` },
+  });
+  assert.equal(iconResponse.status, 200);
+  assert.equal(iconResponse.headers.get("content-type"), "image/png");
+  const iconBytes = Buffer.from(await iconResponse.arrayBuffer());
+  assert.equal(iconBytes.subarray(1, 4).toString(), "PNG");
   const result = await run(["agent", "--agent", "main", "--message",
     "Read proof.txt and report the result.", "--thinking", "off", "--json", "--timeout", "45"]);
   assert.ok(result.includes(answer), `Agent did not produce fixture answer:\n${result}`);
@@ -183,6 +198,7 @@ try {
     modelDiscovery: "authenticated fixture passed",
     streaming: "passed",
     realAgentToolExecution: "read tool passed",
+    providerIcon: "provider presentation and authenticated PNG route passed",
     hostedCysuoApi: "not tested",
   }, null, 2));
 } catch (error) {
