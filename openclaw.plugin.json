@@ -1,0 +1,58 @@
+{
+  "id": "cysuo",
+  "name": "Cysuo",
+  "description": "Cysuo (词元所), a Baidu AI Cloud multi-model platform.",
+  "categories": ["models"],
+  "activation": {
+    "onStartup": false
+  },
+  "enabledByDefault": true,
+  "providers": ["cysuo"],
+  "modelCatalog": {
+    "configuredEndpointDiscovery": ["cysuo"],
+    "discovery": {
+      "cysuo": "runtime"
+    },
+    "providers": {
+      "cysuo": {
+        "baseUrl": "https://api.cysuo.com/v1",
+        "api": "openai-completions",
+        "models": [{
+          "id": "deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 128000,
+          "maxTokens": 8192
+        }]
+      }
+    }
+  },
+  "setup": {
+    "providers": [{
+      "id": "cysuo",
+      "envVars": ["CYSUO_API_KEY"]
+    }]
+  },
+  "providerAuthChoices": [{
+    "provider": "cysuo",
+    "method": "api-key",
+    "choiceId": "cysuo-api-key",
+    "appGuidedSecret": true,
+    "choiceLabel": "Cysuo API key",
+    "choiceHint": "API key from the Cysuo console",
+    "groupId": "cysuo",
+    "groupLabel": "Cysuo",
+    "groupHint": "Baidu AI Cloud multi-model platform",
+    "onboardingScopes": ["text-inference"],
+    "optionKey": "cysuoApiKey",
+    "cliFlag": "--cysuo-api-key",
+    "cliOption": "--cysuo-api-key <key>",
+    "cliDescription": "Cysuo API key"
+  }],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

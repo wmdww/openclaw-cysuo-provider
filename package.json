@@ -1,0 +1,51 @@
+{
+  "name": "@wmdww/openclaw-cysuo-provider",
+  "version": "0.1.0",
+  "description": "Cysuo (词元所) model provider plugin for OpenClaw.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wmdww/openclaw-cysuo-provider.git"
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json",
+    "assets",
+    "README.md",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=24.16.0 <25 || >=26.1.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.11.5"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "24.19.4",
+    "typescript": "6.0.2"
+  },
+  "scripts": {
+    "build:icon": "node scripts/build-icon.mjs",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:host": "npm run build && npm pack && node scripts/verify-host.mjs",
+    "prepack": "npm run build"
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "compat": {
+      "pluginApi": ">=2026.11.5"
+    },
+    "build": {
+      "openclawVersion": "2026.11.5"
+    }
+  }
+}
